@@ -10,6 +10,14 @@
       (slurm_version == "19.05.5" and ansible_distribution_version == "20.04") or
       (slurm_version == "17.11.2" and ansible_distribution_version == "18.04")
 
+  - set_fact:
+      slurm_wn_gres_conf: "AutoDetect=nvidia"
+    when: slurm_wn_gres_conf == "" and slurm_version is version('24.11.0', '>=')
+
+  - set_fact:
+      slurm_wn_gres_conf: "AutoDetect=nvml"
+    when: slurm_wn_gres_conf == "" and slurm_version is version('24.11.0', '<')
+
   - name: Set default SLURM conf paths as facts
     set_fact:
       SLURM_CONF_DIR: "/etc/slurm"
