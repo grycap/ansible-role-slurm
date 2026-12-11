@@ -36,9 +36,6 @@ The variables that can be passed to this role and a brief description about them
 	# Default user for ssh and slurm management
 	# Default ssh user
 	user: user1
-	# Install DRMAA library
-	drmaa_lib_install: false
-	drmaa_lib_version: 1.0.7
 	# SLURM default configuration options
 	slurm_default_conf_options:
 		AuthType: auth/munge

@@ -48,11 +48,6 @@
               name: slurm-smd-slurmd={{ slurm_version }}*
             when: slurm_type_of_node == "wn"
 
-          - name: Install wn slurm-smd-dev package
-            apt:
-              name: slurm-smd-dev={{ slurm_version }}*
-            when: drmaa_lib_install
-
       - name: Set SLURM conf file path as fact Debian apt
         set_fact:
           SLURM_CONF_DIR: "/etc/slurm-llnl"
@@ -89,9 +84,6 @@
 
       - name: decompress SLURM package
         command: tar xjf slurm-{{ slurm_version }}.tar.bz2 chdir=/tmp creates=/tmp/slurm-{{ slurm_version }}
-
-      - name: configure SLURM
-        command: ./configure {{ "--with-blcr=/usr/local/bin" if "blcr" in templates else "" }} chdir=/tmp/slurm-{{ slurm_version }} creates=/tmp/slurm-{{ slurm_version }}/config.log
 
       - name: compile (make) SLURM
         command: make chdir=/tmp/slurm-{{ slurm_version }} creates=/tmp/slurm-{{ slurm_version }}/src/slurmctld

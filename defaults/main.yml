@@ -1,6 +1,6 @@
 ---
 # SLURM version to install (in case of RH systems)
-slurm_version: 20.11.9
+slurm_version: 26.11.0
 # List of servers to download the slurm code
 slurm_mirrors: [ "https://grycap.github.io/package-repos/src/", "https://download.schedmd.com/slurm/" ]
 # Type of node to install: front or wn
@@ -39,9 +39,6 @@ slurm_dbd_conf_options:
   AccountingStorageType: accounting_storage/slurmdbd
   AccountingStorageHost: slurmserver
   AccountingStorageUser: slurm
-# Install DRMAA library
-drmaa_lib_install: false
-drmaa_lib_version: 1.0.7
 # SLURM default configuration options
 slurm_default_conf_options:
   AuthType: auth/munge
