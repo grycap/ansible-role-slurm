@@ -12,6 +12,6 @@
       slurm_wn_ips: "{{ groups['wn'] | map('extract', hostvars,'facter_ipaddress') | list }}"
       slurm_vnode_prefix: vnode-
       max_number_of_nodes: 1
-      slurm_version: 23.11.11
+      slurm_version: 26.11.0
       add_extra_hosts: false
       slurm_dbd: true

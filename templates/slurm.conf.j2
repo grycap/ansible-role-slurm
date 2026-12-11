@@ -32,6 +32,5 @@ GresTypes={{ slurm_wn_gres_tpes }}
 
 {% set nodes = [max_number_of_nodes, slurm_wn_ips|length]|max %}
 
-NodeName=DEFAULT {{ gres }}
-NodeName={{slurm_vnode_prefix}}[1-{{nodes}}] State=CLOUD
+NodeName={{slurm_vnode_prefix}}[1-{{nodes}}] {{ gres }} State=CLOUD
 PartitionName={{slurm_partition_name}} Nodes={{slurm_vnode_prefix}}[1-{{nodes}}] Default=YES MaxTime=INFINITE State=UP
