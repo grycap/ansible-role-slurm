@@ -22,9 +22,8 @@ jobs:
       matrix:
         distro:
 #          - rockylinux9
-          - ubuntu2204
           - ubuntu2404
-          - debian11
+          - ubuntu2604
 
     steps:
       - name: Check out the codebase.

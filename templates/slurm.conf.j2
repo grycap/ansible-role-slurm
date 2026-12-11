@@ -10,6 +10,15 @@ ControlMachine={{slurm_server_name}}
 
 #
 #
+# Power saving options
+{% if max_number_of_nodes > 1 %}
+SuspendProgram=/usr/sbin/slurm_suspend
+ResumeProgram=/usr/sbin/slurm_resume
+SuspendTime=300
+{% endif %}
+
+#
+#
 # COMPUTE NODES
 
 {% set gres = "" %}
@@ -21,23 +30,7 @@ ControlMachine={{slurm_server_name}}
 GresTypes={{ slurm_wn_gres_tpes }}
 {% endif %}
 
-{% if slurm_wn_nodenames != [] %}
-
-NodeName={{ slurm_wn_nodenames | join(",") }} CPUs={{ slurm_wn_cpus }} {{ 'RealMemory = %s' % slurm_wn_mem if slurm_wn_mem|int > 0 else '' }} {{ gres }} State=UNKNOWN
-PartitionName=debug Nodes={{ slurm_wn_nodenames | join(",") }} Default=YES MaxTime=INFINITE State=UP
-
-{% elif slurm_wn_ips != [] %}
-
 {% set nodes = [max_number_of_nodes, slurm_wn_ips|length]|max %}
 
-# using slurm_wn_ips
-NodeName={{slurm_vnode_prefix}}[1-{{nodes}}] CPUs={{slurm_wn_cpus}} {{ 'RealMemory = %s' % slurm_wn_mem if slurm_wn_mem|int > 0 else '' }} {{ gres }} State=UNKNOWN
-PartitionName=debug Nodes={{slurm_vnode_prefix}}[1-{{nodes}}] Default=YES MaxTime=INFINITE State=UP
-
-{% else %}
-
-NodeName={{slurm_vnode_prefix}}[1-{{max_number_of_nodes}}] CPUs={{slurm_wn_cpus}} {{ 'RealMemory = %s' % slurm_wn_mem if slurm_wn_mem|int > 0 else '' }} {{ gres }} State=UNKNOWN
-PartitionName=debug Nodes={{slurm_vnode_prefix}}[1-{{max_number_of_nodes}}] Default=YES MaxTime=INFINITE State=UP
-
-{% endif %}
-
+NodeName={{slurm_vnode_prefix}}[1-{{nodes}}] {{ gres }} State=CLOUD
+PartitionName={{slurm_partition_name}} Nodes={{slurm_vnode_prefix}}[1-{{nodes}}] Default=YES MaxTime=INFINITE State=UP
