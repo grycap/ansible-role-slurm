@@ -25,7 +25,6 @@ jobs:
           - ubuntu2204
           - ubuntu2404
           - ubuntu2604
-          - debian11
 
     steps:
       - name: Check out the codebase.
